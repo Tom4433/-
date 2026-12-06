@@ -1,0 +1,10 @@
+# macOS & Python
+.DS_Store
+__pycache__/
+*.py[cod]
+*.log
+
+# Client floor plan outputs (keep private by default)
+output/
+*.dwg
+*.dxf
