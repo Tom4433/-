@@ -4,11 +4,14 @@
 用法：
     python3 .agents/skills/residential-floorplan-designer/scripts/check_skill.py [--pages "页面图目录绝对路径"]
 
-校验四件事：
+校验七件事：
 1. 手法库编号连续、无重复
 2. 索引四档主力手法与手法库适用范围不冲突
 3. 索引症状表引用的编号都存在
 4. 案例库面积索引的页码换算后，对应页面图文件存在
+5. SKILL.md 行数严格控制在 150–200 行之间
+6. 核心参考库（residential_dimensions / commercial_dimensions / cad_ccd_pipeline）完整存在
+7. SKILL.md 与 references/*.md 中的跨文件引用均有效，且无已废弃的 04-尺度速查.md 残留引用
 """
 import argparse
 import os
@@ -103,9 +106,34 @@ def main():
     else:
         print(f"案例页码：跳过（目录不存在：{args.pages}）")
 
-    for m in set(re.findall(r"`(references/[^`]+\.md)`", read("SKILL.md"))):
-        if not os.path.exists(os.path.join(SKILL, m)):
-            problems.append(f"SKILL.md 引用缺失：{m}")
+    skill_md = read("SKILL.md")
+    skill_lines = len(skill_md.splitlines())
+    print(f"SKILL.md 行数：{skill_lines} 行（目标 150–200 行）")
+    if not 150 <= skill_lines <= 200:
+        problems.append(f"SKILL.md 行数超出 150–200 行范围：{skill_lines} 行")
+
+    required_refs = [
+        "references/residential_dimensions.md",
+        "references/commercial_dimensions.md",
+        "references/cad_ccd_pipeline.md",
+    ]
+    for req in required_refs:
+        if not os.path.exists(os.path.join(SKILL, req)):
+            problems.append(f"缺少核心参考库：{req}")
+
+    ref_dir = os.path.join(SKILL, "references")
+    files_to_scan = [("SKILL.md", skill_md)]
+    for fname in sorted(os.listdir(ref_dir)):
+        if fname.endswith(".md"):
+            rel = os.path.join("references", fname)
+            files_to_scan.append((rel, read(rel)))
+
+    for src, text in files_to_scan:
+        if "04-尺度速查" in text:
+            problems.append(f"{src} 仍包含已废弃的 04-尺度速查 引用")
+        for m in set(re.findall(r"`(references/[^`]+\.md)`", text)):
+            if not os.path.exists(os.path.join(SKILL, m)):
+                problems.append(f"{src} 引用缺失：{m}")
 
     if problems:
         print("\n发现问题：")

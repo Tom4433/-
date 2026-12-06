@@ -2,6 +2,15 @@
 
 All notable changes to the **Residential Floorplan Designer (`residential-floorplan-designer`)** skill are documented in this file.
 
+## [1.1.0] - 2026-12-06
+
+### Refactored ("Core Flow + External Reference Library" Architecture)
+- **Slimmed `SKILL.md` (150–200 lines)**: Retained only trigger conditions & strict module isolation, pre-design intake checklist (`问诊清单`), 5 hard prohibitions + 12 practical iron rules (`红线原则`), the 5-step spatial deduction chain (`五步空间推演链`), standard output template (`标准输出模板`), and an on-demand reference router.
+- **Added `references/residential_dimensions.md`**: Consolidated all residential completed-face net dimensions (replacing `04-尺度速查.md`) together with area-tier layout strategies (`60–100㎡` small / `100–180㎡` mid-to-large / `180㎡+` luxury / multi-level).
+- **Added `references/commercial_dimensions.md`**: Isolated optional commercial dimension & layout reference library covering office, F&B (`餐饮`), and retail (`零售`) spaces plus fire-egress and MEP redlines, loaded strictly on demand without interfering with residential workflows.
+- **Added `references/cad_ccd_pipeline.md`**: Extracted adaptive `AC1018`/`AC1024` DXF, native `CCD_*` block, pure-white SVG/PNG rendering, and bounding-box collision validation specifications out of `SKILL.md`.
+- **Upgraded `scripts/check_skill.py`**: Added automated checks for `SKILL.md` 150–200 line bounds, presence of core reference libraries, cross-reference integrity across all markdown files, and zero stale `04-尺度速查` references.
+
 ## [1.0.0] - 2026-12-06
 
 ### Added & Distilled
