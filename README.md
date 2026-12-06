@@ -1,7 +1,5 @@
 # Residential Floorplan Designer Skill (`v2.0.0`)
 
-20 年资深住宅室内主案设计经验（12 套真实施工图案例提纯）× 老K《户型优化》全书 49 案精华蒸馏 × 模块化核心流程 + 1:1 AutoCAD `CCD_*` 施工图级自动出图技能。
-
 ## 包含内容
 
 - **`.agents/skills/residential-floorplan-designer/`**：主技能目录（核心流程 + 外部参考库架构）
