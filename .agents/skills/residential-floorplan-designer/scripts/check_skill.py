@@ -116,6 +116,7 @@ def main():
         "references/residential_dimensions.md",
         "references/commercial_dimensions.md",
         "references/cad_ccd_pipeline.md",
+        "references/practical_detailing_pitfalls.md",
     ]
     for req in required_refs:
         if not os.path.exists(os.path.join(SKILL, req)):
